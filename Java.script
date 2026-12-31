@@ -1,0 +1,123 @@
+
+const files = [
+  {
+    title: "Our 2026 memories ❤️",
+    content: `A year full of moments, conversations and memories.
+
+From little silly moments to unforgettable days, every memory has its own place here.
+
+Add your favourite memories of 2026 here. ❤️`
+  },
+
+  {
+    title: "My favourite things about you",
+    content: `There are so many little things I appreciate about you.
+
+1. Your smile.
+2. The way you make ordinary moments special.
+3. Your little habits.
+4. The conversations we share.
+5. Simply being yourself.
+
+Add more reasons here. 💗`
+  },
+
+  {
+    title: "A letter for you 💌",
+    content: `Dear Kannaya,
+
+As this year comes to an end, I just want to remind you how special the memories we've made are to me.
+
+Thank you for the laughter, the conversations and all the little moments.
+
+I hope the coming year brings you happiness, growth and everything you work towards.
+
+Happy New Year! ❤️
+
+With love.`
+  },
+
+  {
+    title: "Our pictures and videos 📸",
+    content: `A little gallery of our favourite moments.
+
+Add your pictures and videos below!`
+  },
+
+  {
+    title: "Our 2027 chapter ✨",
+    content: `Dear 2027,
+
+We have a whole new year ahead of us.
+
+More memories to create.
+More things to learn.
+More reasons to smile.
+More beautiful moments to cherish.
+
+Here's to a wonderful new chapter! ❤️`
+  }
+];
+
+let currentFile = 0;
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+function openFile(index) {
+  currentFile = index;
+  displayFile();
+  showPage("reader");
+}
+
+function displayFile() {
+  const file = files[currentFile];
+
+  document.getElementById("fileNumber").textContent =
+    `FILE ${currentFile + 1} OF ${files.length}`;
+
+  document.getElementById("fileTitle").textContent = file.title;
+
+  document.getElementById("fileContent").textContent = file.content;
+
+  document.querySelector(".secondary").style.visibility =
+    currentFile === 0 ? "hidden" : "visible";
+}
+
+function nextFile() {
+  if (currentFile < files.length - 1) {
+    currentFile++;
+    displayFile();
+  } else {
+    showPage("ending");
+  }
+}
+
+function previousFile() {
+  if (currentFile > 0) {
+    currentFile--;
+    displayFile();
+  }
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("span");
+  heart.className = "heart";
+  heart.textContent = "♥";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.getElementById("hearts").appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 600);
