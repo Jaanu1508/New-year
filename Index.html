@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Kannaya ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="container">
+    <section id="welcome" class="page active">
+      <p class="small">A little surprise, made with love</p>
+      <h1>Hey, Kannaya ❤️</h1>
+      <p>I made something special for you...</p>
+      <button onclick="showPage('archive')">Open your surprise ✨</button>
+    </section>
+
+    <section id="archive" class="page">
+      <p class="small">A little collection of us</p>
+      <h1>Our little archive 💌</h1>
+      <p>Five little folders. Each holding something special.</p>
+
+      <div class="folders">
+        <button class="folder" onclick="openFile(0)">📁 <span>Our 2026 memories</span></button>
+        <button class="folder" onclick="openFile(1)">📁 <span>My favourite things about you</span></button>
+        <button class="folder" onclick="openFile(2)">📁 <span>A letter for you</span></button>
+        <button class="folder" onclick="openFile(3)">📁 <span>Our pictures and videos</span></button>
+        <button class="folder" onclick="openFile(4)">📁 <span>Our 2027 chapter</span></button>
+      </div>
+    </section>
+
+    <section id="reader" class="page">
+      <p class="small" id="fileNumber"></p>
+      <h1 id="fileTitle"></h1>
+      <div id="fileContent" class="content"></div>
+
+      <div class="navigation">
+        <button class="secondary" onclick="previousFile()">← Previous</button>
+        <button onclick="nextFile()">Next →</button>
+      </div>
+      <button class="text-button" onclick="showPage('archive')">← Back to archive</button>
+    </section>
+
+    <section id="ending" class="page">
+      <p class="small">A new year, a new chapter</p>
+      <h1>Happy New Year 2027! ❤️</h1>
+      <p>Here's to more memories, more laughter and beautiful moments ahead.</p>
+      <p class="signature">With love, always ✨</p>
+      <button onclick="showPage('welcome')">Read it again ♡</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
